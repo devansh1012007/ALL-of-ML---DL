@@ -38,7 +38,7 @@ jobs:
         working-directory: frontend
 
       - name: Upload the build artifact
-        uses: actions/upload-pages-artifact@5186c90731397bd64e297e0fc8730a28825ba871 # v4
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: frontend/dist
 
@@ -52,4 +52,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@519898e66ed124b9a87e94a6e6c2e8a44e9ff002 # v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
