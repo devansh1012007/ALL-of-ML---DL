@@ -1,5 +1,7 @@
 # ALL-of-ML — Machine Learning Workbench
 
+[![CI](https://github.com/devansh1012007/ALL-of-ML---DL/actions/workflows/ci.yml/badge.svg)](https://github.com/devansh1012007/ALL-of-ML---DL/actions/workflows/ci.yml)
+
 A web application for **training, comparing, and querying machine-learning models** through a guided interface. Users select a dataset, model, and training mode; the backend manages training work and the frontend presents run status, results, and prediction workflows.
 
 The project is designed as an end-to-end ML application rather than a collection of notebooks: a browser interface, FastAPI backend, persistent data layer, and a separate worker process.
