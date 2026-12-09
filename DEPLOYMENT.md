@@ -29,3 +29,16 @@ The current frontend lockfile is not installable with strict npm peer-dependency
 
 The frontend CI and GitHub Pages build therefore fail at `npm ci` before tests or compilation. Do not hide this with `--force` or `--legacy-peer-deps`. Align the React and React DOM major/minor versions, select a React plugin compatible with the chosen Vite major (or upgrade Vite and Vitest together), regenerate `frontend/package-lock.json`, and rerun the frontend test/build and Pages workflows before creating a release.
 
+
+## Security audit findings (2026-12-09)
+
+The latest Python dependency audit reported three findings across two pinned dependencies:
+
+- `python-jose 3.5.0` — `PYSEC-2026-4298`
+- `ecdsa 0.19.2` — `PYSEC-2026-1325` (reported twice through the dependency graph)
+
+The audit job is currently report-only, but these findings need dependency-level review and a tested upgrade or replacement before a production release. Do not assume they are resolved merely because the workflow is non-blocking. The same run passed both CodeQL language scans, the secret scan, and the production npm audit.
+
+## Container smoke-test diagnostic
+
+A 2026-12-09 CI run built the backend image successfully and started PostgreSQL, but the API container exited during its startup wait. The next smoke runs now collect API and database container logs on failure. Treat the smoke test as unresolved until the root cause is corrected and the endpoint check passes.
