@@ -46,7 +46,7 @@ jobs:
           curl --fail http://127.0.0.1:8010/openapi.json >/dev/null
       - name: Install browser capture dependencies
         run: |
-          .venv/bin/python -m pip install playwright
+          uv pip install --python .venv/bin/python playwright
           .venv/bin/python -m playwright install --with-deps chromium
       - name: Capture the live Swagger UI
         run: .venv/bin/python scripts/capture_page.py http://127.0.0.1:8010/docs docs/screenshots/api-docs.png
