@@ -1,5 +1,7 @@
 # ALL-of-ML — Machine Learning Workbench
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 [![CI](https://github.com/devansh1012007/ALL-of-ML---DL/actions/workflows/ci.yml/badge.svg)](https://github.com/devansh1012007/ALL-of-ML---DL/actions/workflows/ci.yml)
 [![Release workflow](https://github.com/devansh1012007/ALL-of-ML---DL/actions/workflows/.github/workflows/release.yml/badge.svg)](https://github.com/devansh1012007/ALL-of-ML---DL/actions/workflows/.github/workflows/release.yml)
 
@@ -95,7 +97,9 @@ This is an actively developed ML workbench. Model availability, supported traini
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+This project is licensed under the **MIT License**. You may use, modify, distribute, and sublicense the project in accordance with the terms in [`LICENSE`](LICENSE).
+
+Third-party dependencies, model weights, datasets, and other bundled assets may be governed by separate licenses. See their respective notices and terms.
 
 ## Repository metadata, releases, and deployment
 
