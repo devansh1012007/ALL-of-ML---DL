@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - ".github/workflows/readme-screenshot.yml"
+      - "scripts/capture_page.py"
+      - "readme.md"
   workflow_dispatch:
 
 permissions:
@@ -57,9 +59,9 @@ jobs:
           p=Path("readme.md"); s=p.read_text(encoding="utf-8")
           block="""## API documentation preview
 
-          This capture shows the Swagger UI served by the running FastAPI backend. It documents the API surface; it is not a screenshot of the separate React frontend.
+          This capture is generated from the live FastAPI backend's OpenAPI schema. It shows the actual endpoint catalogue exposed by the running service; it is not a screenshot of the separate React frontend.
 
-          ![ALL-of-ML FastAPI Swagger documentation](docs/screenshots/api-docs.png)
+          ![ALL-of-ML live backend API reference](docs/screenshots/api-docs.png)
 
           """
           if "docs/screenshots/api-docs.png" not in s:
