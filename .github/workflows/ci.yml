@@ -195,6 +195,9 @@ jobs:
           docker compose -f docker-compose.yml -f .github/ci/compose-smoke.yml up -d --no-build --wait db api
       - name: Call /healthz from the runner
         run: curl -fsS --retry 5 --retry-delay 3 http://127.0.0.1:8010/healthz
+      - name: Collect API and database logs when smoke fails
+        if: failure()
+        run: docker compose -f docker-compose.yml -f .github/ci/compose-smoke.yml logs --no-color --tail=200 api db
       - name: Stop the stack
         if: always()
         run: docker compose -f docker-compose.yml -f .github/ci/compose-smoke.yml down -v --remove-orphans
