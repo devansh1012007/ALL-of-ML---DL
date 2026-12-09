@@ -1,8 +1,9 @@
 name: Pages
 
+# Keep Pages deployment manual until the frontend peer-dependency mismatch is resolved.
+# The main CI workflow still validates the frontend; this workflow can be dispatched
+# after npm install/build is green again.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
