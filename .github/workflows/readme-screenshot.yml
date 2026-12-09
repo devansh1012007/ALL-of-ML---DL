@@ -1,0 +1,78 @@
+name: Capture ALL-of-ML README API screenshot
+
+on:
+  push:
+    paths:
+      - ".github/workflows/readme-screenshot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: allml-readme-screenshot
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      DATABASE_URL: sqlite+aiosqlite:////tmp/allml-readme.db
+      SECRET_KEY: readme-screenshot-only-secret-not-for-deployment
+      ENVIRONMENT: development
+      TRAINING_IN_API: "0"
+      JANITOR_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688
+        with:
+          enable-cache: true
+      - name: Install the backend using the repository installer
+        run: scripts/install.sh --backend --cpu
+      - name: Apply the documented database migrations
+        run: |
+          cd backend
+          ../.venv/bin/python -m alembic upgrade head
+      - name: Start the FastAPI service
+        run: |
+          cd backend
+          nohup ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8010 > /tmp/allml-api.log 2>&1 &
+          echo $! > /tmp/allml-api.pid
+          for i in $(seq 1 120); do
+            if curl --silent --fail http://127.0.0.1:8010/openapi.json >/dev/null; then break; fi
+            sleep 3
+          done
+          curl --fail http://127.0.0.1:8010/openapi.json >/dev/null
+      - name: Install browser capture dependencies
+        run: |
+          .venv/bin/python -m pip install playwright
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Capture the live Swagger UI
+        run: .venv/bin/python scripts/capture_page.py http://127.0.0.1:8010/docs docs/screenshots/api-docs.png
+      - name: Embed screenshot in README
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("readme.md"); s=p.read_text(encoding="utf-8")
+          block="""## API documentation preview
+
+          This capture shows the Swagger UI served by the running FastAPI backend. It documents the API surface; it is not a screenshot of the separate React frontend.
+
+          ![ALL-of-ML FastAPI Swagger documentation](docs/screenshots/api-docs.png)
+
+          """
+          if "docs/screenshots/api-docs.png" not in s:
+              marker="## Application architecture"
+              if marker not in s: raise SystemExit("README insertion point missing")
+              s=s.replace(marker,block+marker,1)
+              p.write_text(s,encoding="utf-8")
+          PY
+      - name: Commit screenshot and README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/api-docs.png readme.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs: add live API documentation screenshot"
+          git push
