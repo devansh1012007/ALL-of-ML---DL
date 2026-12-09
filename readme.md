@@ -17,6 +17,12 @@ The project is designed as an end-to-end ML application rather than a collection
 - Inspect run status and use trained models for predictions.
 - Keep model capability descriptions and supported use cases explicit in the [model catalogue](docs/MODEL_TIERS.md).
 
+## API documentation preview
+
+This capture is generated from the live FastAPI backend's OpenAPI schema. It shows the actual endpoint catalogue exposed by the running service; it is not a screenshot of the separate React frontend.
+
+![ALL-of-ML live backend API reference](docs/screenshots/api-docs.png)
+
 ## Application architecture
 
 ```mermaid
