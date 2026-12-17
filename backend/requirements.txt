@@ -18,7 +18,7 @@ pandas
 # scikit-learn 1.8 and removed in 1.10, "probability" of SVC is removed in 1.11.
 # The catalog entries rely on both, so the test suite needs a version that
 # still accepts them.
-scikit-learn<1.10
+scikit-learn<1.11
 joblib
 datasets
 xgboost
